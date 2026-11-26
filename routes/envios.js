@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const c = require("../controllers/envio.controller");
+router.post("/", c.crear);
+router.get("/", c.listar);
+router.get("/activos", c.activos);
+router.get("/pedido/:idPedido", c.porPedido);
+router.get("/:id", c.porId);
+router.put("/:id", c.actualizar);
+router.patch("/:id/estado", c.cambiarEstado);
+router.delete("/:id", c.eliminar);
+module.exports = router;

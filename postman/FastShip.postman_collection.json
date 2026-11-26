@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "FastShip API - TECSUP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "mongoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear envío",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPedido\": \"FS-1001\",\n  \"remitente\": \"Ana Torres\",\n  \"destinatario\": \"Luis Ramos\",\n  \"direccionEntrega\": \"Av. Arequipa 123, Lima\",\n  \"estado\": \"pendiente\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"mongoId\", pm.response.json().envio._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar envíos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios"
+      }
+    },
+    {
+      "name": "Listar activos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/activos"
+      }
+    },
+    {
+      "name": "Buscar por pedido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/pedido/FS-1001"
+      }
+    },
+    {
+      "name": "Buscar por Mongo ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/{{mongoId}}"
+      }
+    },
+    {
+      "name": "Actualizar envío",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/{{mongoId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"direccionEntrega\": \"Av. Arequipa 456, Lima\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Cambiar estado",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/{{mongoId}}/estado",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"en tránsito\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Eliminar envío",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/{{mongoId}}"
+      }
+    },
+    {
+      "name": "Validación estado incorrecto",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios/{{mongoId}}/estado",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"perdido\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Pedido duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/envios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPedido\": \"FS-1001\",\n  \"remitente\": \"Ana Torres\",\n  \"destinatario\": \"Luis Ramos\",\n  \"direccionEntrega\": \"Av. Arequipa 123, Lima\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
